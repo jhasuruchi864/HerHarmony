@@ -4,15 +4,16 @@ import { Menu, X, Sparkles } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Explore', href: '#explore' },
+  { label: 'Explore', href: '#cycle' },
   { label: 'Wellness', href: '#wellness' },
   { label: 'Products', href: '#products' },
-  { label: 'About', href: '#about' },
+  { label: 'About', href: '#footer' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState('#home');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -64,7 +65,12 @@ export default function Navbar() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className="relative px-3.5 py-2 text-sm font-medium text-[#493748]/85 rounded-full transition-all duration-300 hover:text-[#493748] hover:bg-[#F8DCE8]/55"
+                  onClick={() => setActiveHref(link.href)}
+                  className={`relative px-3.5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
+                    activeHref === link.href
+                      ? 'bg-[#F8DCE8]/75 text-[#493748] font-semibold'
+                      : 'text-[#493748]/85 hover:text-[#493748] hover:bg-[#F8DCE8]/55'
+                  }`}
                 >
                   {link.label}
                 </a>

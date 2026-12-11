@@ -142,7 +142,6 @@ export default function SelfCareWorld() {
   };
 
   return (
-    <>
       <section
         id="wellness"
         className="relative py-24 sm:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8]/35 to-[#DCD5F3]/35 overflow-hidden"
@@ -428,19 +427,5 @@ export default function SelfCareWorld() {
           )}
         </AnimatePresence>
       </section>
-
-      <footer className="border-t border-[#493748]/10 bg-[#FFF9F5] py-10 px-6">
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#493748]/70">
-          <div className="flex items-center gap-2">
-            <span className="font-display text-lg font-semibold text-[#493748]">
-              HerHarmony
-            </span>
-            <span>·</span>
-            <span>Every Phase of You Matters.</span>
-          </div>
-          <p>© {new Date().getFullYear()} HerHarmony. Crafted with softness.</p>
-        </div>
-      </footer>
-    </>
   );
 }

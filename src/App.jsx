@@ -7,6 +7,7 @@ import PartnerConnect from './components/PartnerConnect';
 import ProductsDiscovery from './components/ProductsDiscovery';
 import HappyBreakZone from './components/HappyBreakZone';
 import WellnessAssistant from './components/WellnessAssistant';
+import Footer from './components/Footer';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <WellnessAssistant />
         <SelfCareWorld />
       </main>
+      <Footer />
     </div>
   );
 }
