@@ -281,8 +281,8 @@ export default function MoodExperience() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Period Symptom Tracking Preview */}
-        <div className="mt-12 mx-auto max-w-2xl glass-card rounded-[2rem] p-6 sm:p-8 text-left">
+        {/* Period Symptom Tracking Preview (3D Clay-Glass Card) */}
+        <div className="mt-12 mx-auto max-w-2xl rounded-[2.25rem] bg-gradient-to-br from-white/95 via-[#FFF9F5] to-[#F8DCE8]/65 p-6 sm:p-8 text-left border border-white/90 shadow-[0_28px_60px_-15px_rgba(73,55,72,0.18),inset_0_2px_6px_rgba(255,255,255,0.95)]">
           <h3 className="font-display text-2xl font-semibold text-[#493748] text-center">
             How Is Your Body Feeling?
           </h3>
@@ -299,10 +299,10 @@ export default function MoodExperience() {
                     key={symptom}
                     type="button"
                     onClick={() => toggleSymptom(symptom)}
-                    className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                    className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer active:translate-y-0.5 ${
                       active
-                        ? 'bg-[#493748] text-[#FFF9F5] shadow-md'
-                        : 'bg-white/75 text-[#493748] hover:bg-[#F8DCE8]/70 border border-[#493748]/10'
+                        ? 'bg-gradient-to-b from-[#5B455A] to-[#493748] text-[#FFF9F5] shadow-[0_8px_18px_rgba(73,55,72,0.28),inset_0_1px_2px_rgba(255,255,255,0.35)]'
+                        : 'bg-gradient-to-b from-white to-[#FFF3F7] text-[#493748] hover:to-[#F8DCE8]/80 border border-white shadow-[0_4px_12px_rgba(73,55,72,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]'
                     }`}
                   >
                     {symptom}
@@ -327,10 +327,10 @@ export default function MoodExperience() {
                       setFlowLevel(level);
                       setPreviewNotice('');
                     }}
-                    className={`rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                    className={`rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer active:translate-y-0.5 ${
                       active
-                        ? 'bg-gradient-to-r from-[#F48FB1] to-[#CE93D8] text-white shadow-md'
-                        : 'bg-white/75 text-[#493748] hover:bg-[#DCD5F3]/60 border border-[#493748]/10'
+                        ? 'bg-gradient-to-r from-[#F48FB1] to-[#CE93D8] text-white shadow-[0_8px_20px_rgba(244,143,177,0.45),inset_0_1px_2px_rgba(255,255,255,0.5)]'
+                        : 'bg-gradient-to-b from-white to-[#F4F0FC] text-[#493748] hover:to-[#DCD5F3]/75 border border-white shadow-[0_4px_12px_rgba(73,55,72,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]'
                     }`}
                   >
                     {level}
@@ -340,12 +340,12 @@ export default function MoodExperience() {
             </div>
           </div>
 
-          {/* Action Buttons */}
+          {/* 3D Action Buttons */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={handleSavePreview}
-              className="inline-flex items-center gap-2 rounded-full bg-[#493748] px-6 py-3 text-sm font-semibold text-[#FFF9F5] shadow-md transition-transform hover:scale-[1.03] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#5B455A] to-[#493748] px-6 py-3 text-sm font-semibold text-[#FFF9F5] shadow-[0_12px_24px_rgba(73,55,72,0.28),inset_0_1.5px_3px_rgba(255,255,255,0.3)] transition-all hover:scale-[1.03] active:translate-y-0.5 cursor-pointer"
             >
               <Heart className="h-4 w-4 text-[#F8DCE8]" />
               Save My Mood
@@ -353,7 +353,7 @@ export default function MoodExperience() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-2 rounded-full bg-white/80 px-6 py-3 text-sm font-semibold text-[#493748] border border-[#493748]/15 transition-colors hover:bg-[#F8DCE8]/50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-white to-[#F8DCE8]/70 px-6 py-3 text-sm font-semibold text-[#493748] border border-white shadow-[0_8px_18px_rgba(73,55,72,0.1),inset_0_1.5px_3px_rgba(255,255,255,0.95)] transition-all hover:scale-[1.03] active:translate-y-0.5 cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
               Reset Selection
