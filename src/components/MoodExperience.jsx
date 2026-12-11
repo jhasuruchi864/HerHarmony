@@ -66,21 +66,39 @@ const MOODS = [
 ];
 
 const SYMPTOMS = [
-  'Cramps',
-  'Bloating',
-  'Headache',
-  'Fatigue',
-  'Breast Tenderness',
+  { label: 'Cramps', emoji: '😣' },
+  { label: 'Bloating', emoji: '🫧' },
+  { label: 'Headache', emoji: '🤕' },
+  { label: 'Fatigue', emoji: '😴' },
+  { label: 'Breast Tenderness', emoji: '💗' },
 ];
 
-const FLOW_LEVELS = ['Light', 'Medium', 'Heavy'];
+const FLOW_LEVELS = [
+  { label: 'Light', emoji: '💧' },
+  { label: 'Medium', emoji: '🌊' },
+  { label: 'Heavy', emoji: '🌺' },
+];
 
-export default function MoodExperience() {
+export default function MoodExperience({
+  selectedId: controlledMood,
+  onSelectMood,
+  selectedSymptoms: controlledSymptoms,
+  onChangeSymptoms,
+  flowLevel: controlledFlow,
+  onChangeFlow,
+}) {
   const shouldReduceMotion = useReducedMotion();
-  const [selectedId, setSelectedId] = useState('happy');
-  const [selectedSymptoms, setSelectedSymptoms] = useState([]);
-  const [flowLevel, setFlowLevel] = useState(null);
+  const [localMood, setLocalMood] = useState('happy');
+  const [localSymptoms, setLocalSymptoms] = useState([]);
+  const [localFlow, setLocalFlow] = useState(null);
   const [previewNotice, setPreviewNotice] = useState('');
+
+  const selectedId = controlledMood ?? localMood;
+  const setSelectedId = onSelectMood ?? setLocalMood;
+  const selectedSymptoms = controlledSymptoms ?? localSymptoms;
+  const setSelectedSymptoms = onChangeSymptoms ?? setLocalSymptoms;
+  const flowLevel = controlledFlow !== undefined ? controlledFlow : localFlow;
+  const setFlowLevel = onChangeFlow ?? setLocalFlow;
 
   const activeMood = MOODS.find((m) => m.id === selectedId) || MOODS[0];
 
@@ -107,7 +125,7 @@ export default function MoodExperience() {
   return (
     <section
       id="mood"
-      className="relative py-24 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8]/45 to-[#DCD5F3]/35 overflow-hidden"
+      className="relative py-24 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-[#F8DCE8]/75 via-[#DCD5F3]/55 to-[#FFE8DF]/75 overflow-hidden"
     >
       {/* Soft Sunlight Glow */}
       <div className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-80 w-[560px] rounded-full bg-[#FFD9CE]/45 blur-[110px]" />
@@ -163,10 +181,10 @@ export default function MoodExperience() {
                 }}
                 whileHover={shouldReduceMotion ? {} : { scale: 1.08 }}
                 whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
-                className={`absolute ${mood.pos} z-20 flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-card transition-all duration-300 cursor-pointer ${
+                className={`absolute ${mood.pos} z-20 flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-white/95 via-[#FFF4F8] to-[#F8DCE8]/85 border border-white transition-all duration-300 cursor-pointer ${
                   isSelected
-                    ? 'ring-4 ring-[#F48FB1]/80 scale-110 bg-white/95 shadow-[0_0_32px_rgba(244,143,177,0.6)]'
-                    : 'hover:bg-white/80 opacity-95'
+                    ? 'ring-4 ring-[#F48FB1] scale-110 shadow-[0_0_36px_rgba(244,143,177,0.75)]'
+                    : 'shadow-[0_14px_28px_rgba(73,55,72,0.12),inset_0_2px_6px_rgba(255,255,255,0.9)] hover:scale-105'
                 }`}
               >
                 <span className="text-2xl sm:text-3xl mb-0.5">{mood.emoji}</span>
@@ -258,7 +276,7 @@ export default function MoodExperience() {
               <div className="mt-2 text-2xl sm:text-3xl">💖</div>
             </div>
 
-            <div className="mt-3 w-40 h-5 rounded-full bg-[#493748]/10 blur-sm" />
+            <div className="mt-3 w-44 h-6 rounded-full bg-gradient-to-r from-[#F8DCE8] via-[#FFD9CE] to-[#DCD5F3] shadow-[0_10px_28px_rgba(244,143,177,0.55)] border border-white/80" />
           </motion.div>
         </div>
 
@@ -292,20 +310,21 @@ export default function MoodExperience() {
               Symptoms
             </p>
             <div className="flex flex-wrap gap-2.5">
-              {SYMPTOMS.map((symptom) => {
-                const active = selectedSymptoms.includes(symptom);
+              {SYMPTOMS.map((s) => {
+                const active = selectedSymptoms.includes(s.label);
                 return (
                   <button
-                    key={symptom}
+                    key={s.label}
                     type="button"
-                    onClick={() => toggleSymptom(symptom)}
-                    className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer active:translate-y-0.5 ${
+                    onClick={() => toggleSymptom(s.label)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer active:translate-y-0.5 ${
                       active
                         ? 'bg-gradient-to-b from-[#5B455A] to-[#493748] text-[#FFF9F5] shadow-[0_8px_18px_rgba(73,55,72,0.28),inset_0_1px_2px_rgba(255,255,255,0.35)]'
                         : 'bg-gradient-to-b from-white to-[#FFF3F7] text-[#493748] hover:to-[#F8DCE8]/80 border border-white shadow-[0_4px_12px_rgba(73,55,72,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]'
                     }`}
                   >
-                    {symptom}
+                    <span>{s.emoji}</span>
+                    <span>{s.label}</span>
                   </button>
                 );
               })}
@@ -317,23 +336,24 @@ export default function MoodExperience() {
               Flow
             </p>
             <div className="flex flex-wrap gap-2.5">
-              {FLOW_LEVELS.map((level) => {
-                const active = flowLevel === level;
+              {FLOW_LEVELS.map((f) => {
+                const active = flowLevel === f.label;
                 return (
                   <button
-                    key={level}
+                    key={f.label}
                     type="button"
                     onClick={() => {
-                      setFlowLevel(level);
+                      setFlowLevel(f.label);
                       setPreviewNotice('');
                     }}
-                    className={`rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer active:translate-y-0.5 ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer active:translate-y-0.5 ${
                       active
                         ? 'bg-gradient-to-r from-[#F48FB1] to-[#CE93D8] text-white shadow-[0_8px_20px_rgba(244,143,177,0.45),inset_0_1px_2px_rgba(255,255,255,0.5)]'
                         : 'bg-gradient-to-b from-white to-[#F4F0FC] text-[#493748] hover:to-[#DCD5F3]/75 border border-white shadow-[0_4px_12px_rgba(73,55,72,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]'
                     }`}
                   >
-                    {level}
+                    <span>{f.emoji}</span>
+                    <span>{f.label}</span>
                   </button>
                 );
               })}
