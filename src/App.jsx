@@ -5,6 +5,7 @@ import CycleFlower from './components/CycleFlower';
 import SelfCareWorld from './components/SelfCareWorld';
 import PartnerConnect from './components/PartnerConnect';
 import ProductsDiscovery from './components/ProductsDiscovery';
+import HappyBreakZone from './components/HappyBreakZone';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <CycleFlower />
         <PartnerConnect />
         <ProductsDiscovery />
+        <HappyBreakZone />
         <SelfCareWorld />
       </main>
     </div>
