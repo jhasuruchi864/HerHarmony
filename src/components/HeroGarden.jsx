@@ -14,6 +14,8 @@ export default function HeroGarden() {
     let renderer;
 
     try {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0xf8dce8, 0.006);
 
@@ -28,15 +30,20 @@ export default function HeroGarden() {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.12;
       container.appendChild(renderer.domElement);
 
-      // Soft luxury lighting
+      // Soft luxury lighting with shadows
       scene.add(new THREE.HemisphereLight(0xfff9f5, 0xdcd5f3, 1.35));
 
       const sunLight = new THREE.DirectionalLight(0xffd9ce, 1.7);
       sunLight.position.set(6, 10, 8);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 1024;
+      sunLight.shadow.mapSize.height = 1024;
       scene.add(sunLight);
 
       const rimLight = new THREE.DirectionalLight(0xdcd5f3, 1.1);
@@ -52,6 +59,7 @@ export default function HeroGarden() {
           new THREE.SphereGeometry(r, 48, 32),
           new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 })
         );
+        hill.receiveShadow = true;
         hill.position.set(x, y, z);
         scene.add(hill);
       });
@@ -121,8 +129,40 @@ export default function HeroGarden() {
       bow.rotation.z = 0.35;
       mascot.add(bow);
 
+      mascot.traverse((obj) => {
+        if (obj.isMesh) obj.castShadow = true;
+      });
       mascot.position.set(2.8, 1.35, 1.5);
       scene.add(mascot);
+
+      // 3D Butterflies with natural wing movement
+      const butterflies = [];
+      const wingGeo = new THREE.CircleGeometry(0.18, 12);
+      const wingMat = new THREE.MeshBasicMaterial({
+        color: 0xffa6cb,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.9,
+      });
+      for (let i = 0; i < 5; i++) {
+        const b = new THREE.Group();
+        const leftWing = new THREE.Mesh(wingGeo, wingMat);
+        leftWing.position.x = -0.13;
+        const rightWing = new THREE.Mesh(wingGeo, wingMat);
+        rightWing.position.x = 0.13;
+        b.add(leftWing, rightWing);
+        b.position.set((Math.random() - 0.5) * 9, 1.6 + Math.random() * 2.5, 1.5 + Math.random() * 3);
+        b.userData = {
+          leftWing,
+          rightWing,
+          speed: 0.8 + Math.random() * 0.5,
+          offset: Math.random() * Math.PI * 2,
+          baseX: b.position.x,
+          baseY: b.position.y,
+        };
+        scene.add(b);
+        butterflies.push(b);
+      }
 
       // Large Foreground 3D Flowers
       const createFlower = (petalColor, centerColor, scale) => {
@@ -216,15 +256,27 @@ export default function HeroGarden() {
       const clock = new THREE.Clock();
       const animate = () => {
         animationFrameId = requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
+        const t = prefersReducedMotion ? 0 : clock.getElapsedTime();
 
-        camera.position.x += (targetX - camera.position.x) * 0.04;
-        camera.position.y += (2.0 + targetY - camera.position.y) * 0.04;
+        if (!prefersReducedMotion) {
+          camera.position.x += (targetX - camera.position.x) * 0.04;
+          camera.position.y += (2.0 + targetY - camera.position.y) * 0.04;
+        }
         camera.lookAt(0.5, 1.1, 0);
 
         // Gentle mascot float
         mascot.position.y = 1.35 + Math.sin(t * 1.6) * 0.22;
         mascot.rotation.y = Math.sin(t * 0.7) * 0.15 - 0.25;
+
+        // Butterfly wing flap & organic drift
+        butterflies.forEach((b) => {
+          const { leftWing, rightWing, speed, offset, baseX, baseY } = b.userData;
+          const flap = Math.sin(t * 10 * speed + offset) * 0.7;
+          leftWing.rotation.y = flap;
+          rightWing.rotation.y = -flap;
+          b.position.x = baseX + Math.sin(t * 0.6 + offset) * 0.85;
+          b.position.y = baseY + Math.cos(t * 0.9 + offset) * 0.4;
+        });
 
         flowers.forEach((f) => {
           f.rotation.z = Math.sin(t * 0.8 + f.userData.phase) * 0.05;
