@@ -3,6 +3,7 @@ import HeroGarden from './components/HeroGarden';
 import MoodExperience from './components/MoodExperience';
 import CycleFlower from './components/CycleFlower';
 import SelfCareWorld from './components/SelfCareWorld';
+import PartnerConnect from './components/PartnerConnect';
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <HeroGarden />
         <MoodExperience />
         <CycleFlower />
+        <PartnerConnect />
         <SelfCareWorld />
       </main>
     </div>
