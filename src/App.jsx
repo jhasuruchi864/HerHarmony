@@ -6,6 +6,7 @@ import SelfCareWorld from './components/SelfCareWorld';
 import PartnerConnect from './components/PartnerConnect';
 import ProductsDiscovery from './components/ProductsDiscovery';
 import HappyBreakZone from './components/HappyBreakZone';
+import WellnessAssistant from './components/WellnessAssistant';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <PartnerConnect />
         <ProductsDiscovery />
         <HappyBreakZone />
+        <WellnessAssistant />
         <SelfCareWorld />
       </main>
     </div>
