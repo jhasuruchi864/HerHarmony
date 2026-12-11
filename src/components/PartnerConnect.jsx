@@ -1,28 +1,36 @@
 import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   HeartHandshake,
-  Lock,
   ShieldCheck,
+  Lock,
+  Send,
+  Gift,
+  Calendar,
   Sparkles,
-  UserPlus,
-  Link2,
-  Info,
+  Check,
+  Plus,
 } from 'lucide-react';
 
-const SHARING_OPTIONS = [
-  { id: 'mood', label: 'Mood updates' },
-  { id: 'phase', label: 'Cycle phase' },
-  { id: 'dates', label: 'Period date information' },
-  { id: 'notes', label: 'Wellness notes' },
+const MODULES = [
+  { id: 'letters', label: 'Love Notes' },
+  { id: 'carebox', label: 'Care Box' },
+  { id: 'quiz', label: 'Know Me Quiz' },
+  { id: 'games', label: 'Tic-Tac-Toe' },
+  { id: 'timeline', label: 'Timeline' },
+  { id: 'challenges', label: 'Challenges' },
+  { id: 'dates', label: 'Date Corner' },
+  { id: 'memories', label: 'Memory Book' },
+  { id: 'calendar', label: 'Cycle Calendar' },
+  { id: 'mood', label: 'Mood Support' },
 ];
 
 export default function PartnerConnect() {
   const shouldReduceMotion = useReducedMotion();
-  const [authNotice, setAuthNotice] = useState('');
-  const [showLearnMore, setShowLearnMore] = useState(false);
+  const [activeTab, setActiveTab] = useState('letters');
+  const [bearAction, setBearAction] = useState('wave');
 
-  // Sharing is OFF by default
+  // Consent controls (ALL OFF by default)
   const [sharing, setSharing] = useState({
     mood: false,
     phase: false,
@@ -30,276 +38,523 @@ export default function PartnerConnect() {
     notes: false,
   });
 
-  const toggleShare = (id) => {
-    setSharing((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  // Love Notes
+  const [letters, setLetters] = useState([
+    { id: '1', text: 'You are doing amazing today. Sending a big warm hug!', read: true },
+  ]);
+  const [newLetter, setNewLetter] = useState('');
 
-  const revokeAll = () => {
-    setSharing({ mood: false, phase: false, dates: false, notes: false });
-  };
+  // Surprise Care Box
+  const [surprises, setSurprises] = useState(['Pastel Bouquet 🌸', 'Warm Chamomile Tea 🫖']);
 
-  const handleAuthRequired = (actionName) => {
-    setAuthNotice(
-      `Sign in required: "${actionName}" needs an authenticated account and backend connection to send or validate secure invitations.`
-    );
+  // Quiz
+  const [quizScore, setQuizScore] = useState(0);
+  const [quizAnswered, setQuizAnswered] = useState(false);
+
+  // Tic-Tac-Toe
+  const [board, setBoard] = useState(Array(9).fill(null));
+  const [xTurn, setXTurn] = useState(true);
+
+  // Timeline
+  const [milestones, setMilestones] = useState([
+    { id: '1', title: 'First Coffee Date', date: '2025-02-14' },
+  ]);
+  const [milestoneTitle, setMilestoneTitle] = useState('');
+
+  // Challenges
+  const [challenges, setChallenges] = useState([
+    { id: '1', text: 'Drink 8 glasses of water together', done: false },
+    { id: '2', text: '10-minute evening stretch', done: false },
+  ]);
+
+  // Date Corner
+  const [dates, setDates] = useState(['Cozy Movie Night: Studio Ghibli 🎬']);
+  const [newDate, setNewDate] = useState('');
+
+  // Memory Book
+  const [memories, setMemories] = useState([
+    { id: '1', caption: 'Sunset walk in the park', date: '2025-05-10' },
+  ]);
+  const [newMemory, setNewMemory] = useState('');
+
+  const handleCell = (i) => {
+    if (board[i]) return;
+    const next = [...board];
+    next[i] = xTurn ? '💖' : '🌸';
+    setBoard(next);
+    setXTurn(!xTurn);
   };
 
   return (
     <section
       id="partner"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#DCD5F3]/35 via-[#F8DCE8]/40 to-[#FFF9F5] overflow-hidden"
+      className="relative py-24 px-4 sm:px-6 bg-gradient-to-b from-[#DCD5F3]/35 via-[#F8DCE8]/40 to-[#FFF9F5] overflow-hidden"
     >
-      {/* Floating Butterflies & Hearts */}
-      <motion.span
-        aria-hidden="true"
-        animate={shouldReduceMotion ? {} : { y: [0, -10, 0], x: [0, 6, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none hidden sm:block absolute top-20 left-[12%] text-2xl opacity-80"
-      >
-        🦋
-      </motion.span>
-      <motion.span
-        aria-hidden="true"
-        animate={shouldReduceMotion ? {} : { y: [0, -12, 0] }}
-        transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="pointer-events-none hidden sm:block absolute top-28 right-[14%] text-2xl opacity-80"
-      >
-        💕
-      </motion.span>
-
-      <div className="relative z-10 mx-auto max-w-6xl">
-        {/* Main Hero Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left: Copy & Action Buttons */}
+      <div className="mx-auto max-w-6xl">
+        {/* Header + Dudu-Budu Interactive Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
           <div className="lg:col-span-6 text-center lg:text-left">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F8DCE8]/85 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#493748]">
               <HeartHandshake className="h-3.5 w-3.5" />
-              Partner Connect
+              Advanced Partner Zone · Preview
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl font-semibold text-[#493748]">
+            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-semibold text-[#493748]">
               Care Feels Better Together.
             </h2>
-            <p className="mt-3 text-base text-[#493748]/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Share your journey with someone who understands and supports you.
+            <p className="mt-2 text-sm sm:text-base text-[#493748]/80">
+              A private couple wellness space with Dudu &amp; Budu. Authentication &amp; backend
+              sync are required for live partner connections.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-              <button
-                type="button"
-                onClick={() => handleAuthRequired('Invite Your Partner')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#493748] px-6 py-3 text-sm font-semibold text-[#FFF9F5] shadow-lg transition-transform hover:scale-[1.03] cursor-pointer"
-              >
-                <UserPlus className="h-4 w-4 text-[#F8DCE8]" />
-                Invite Your Partner
-              </button>
-              <button
-                type="button"
-                onClick={() => handleAuthRequired('Connect with Partner')}
-                className="inline-flex items-center gap-2 rounded-full glass-pill px-6 py-3 text-sm font-semibold text-[#493748] hover:bg-[#DCD5F3]/60 transition-colors cursor-pointer"
-              >
-                <Link2 className="h-4 w-4" />
-                Connect with Partner
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowLearnMore((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-5 py-3 text-sm font-semibold text-[#493748] border border-[#493748]/15 hover:bg-[#F8DCE8]/50 transition-colors cursor-pointer"
-              >
-                <Info className="h-4 w-4" />
-                Learn More
-              </button>
-            </div>
-
-            {authNotice && (
-              <div className="mt-4 flex items-start gap-2 rounded-2xl bg-white/85 border border-[#493748]/15 px-4 py-3 text-xs sm:text-sm text-[#493748] text-left">
-                <Lock className="h-4 w-4 shrink-0 mt-0.5 text-[#6B4E69]" />
-                <span>{authNotice}</span>
-              </div>
-            )}
-
-            <AnimatePresence>
-              {showLearnMore && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="overflow-hidden"
+            {/* Dudu-Budu Interaction Controls */}
+            <div className="mt-5 flex flex-wrap justify-center lg:justify-start gap-2">
+              {[
+                { id: 'hug', label: 'Hug 🤗' },
+                { id: 'wave', label: 'Wave 👋' },
+                { id: 'dance', label: 'Dance 💃' },
+                { id: 'hands', label: 'Hold Hands 🤝' },
+              ].map((act) => (
+                <button
+                  key={act.id}
+                  type="button"
+                  onClick={() => setBearAction(act.id)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold cursor-pointer transition-all ${
+                    bearAction === act.id
+                      ? 'bg-[#493748] text-[#FFF9F5] shadow-md'
+                      : 'bg-white/85 text-[#493748] hover:bg-[#F8DCE8]/70'
+                  }`}
                 >
-                  <p className="mt-4 rounded-2xl bg-[#FFF9F5]/90 border border-white px-4 py-3 text-xs sm:text-sm text-[#493748]/80 text-left">
-                    Partner Connect uses explicit, revocable consent. Invitations support{' '}
-                    <strong>Pending</strong>, <strong>Accepted</strong>, and{' '}
-                    <strong>Expired</strong> states and can be cancelled anytime once you sign in.
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  {act.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Right: Two Cute 3D-Styled Plush Bears Sitting Together */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center">
-            <div className="relative w-full max-w-md h-64 sm:h-72 rounded-[2.5rem] bg-gradient-to-b from-[#FFF9F5]/80 to-[#C8DDCB]/45 border border-white/90 shadow-[0_24px_50px_-15px_rgba(73,55,72,0.14)] flex items-end justify-center pb-8 overflow-hidden">
-              {/* Garden Flowers */}
-              <span className="absolute bottom-4 left-6 text-2xl select-none">🌸</span>
-              <span className="absolute bottom-5 right-7 text-2xl select-none">🪻</span>
-
-              <div className="flex items-end gap-2 sm:gap-4">
-                {/* Character 1: Brown Teddy Bear with Hoodie */}
+          {/* Dudu & Budu Animated Bears */}
+          <div className="lg:col-span-6 flex justify-center">
+            <div className="relative w-full max-w-md h-60 rounded-[2.5rem] bg-gradient-to-b from-[#FFF9F5]/90 to-[#C8DDCB]/45 border border-white shadow-xl flex items-end justify-center pb-6 overflow-hidden">
+              <div
+                className={`flex items-end transition-all duration-500 ${
+                  bearAction === 'hug' || bearAction === 'hands' ? 'gap-0' : 'gap-4'
+                }`}
+              >
+                {/* Dudu: Brown Bear with Hoodie */}
                 <motion.div
-                  animate={shouldReduceMotion ? {} : { y: [0, -6, 0], rotate: [-1, 1, -1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative flex flex-col items-center"
+                  animate={
+                    shouldReduceMotion
+                      ? {}
+                      : bearAction === 'dance'
+                      ? { y: [0, -12, 0], rotate: [-5, 5, -5] }
+                      : { y: [0, -6, 0] }
+                  }
+                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="flex flex-col items-center"
                 >
-                  {/* Bear Ears */}
-                  <div className="flex justify-between w-20 -mb-3 px-1">
-                    <div className="w-6 h-6 rounded-full bg-[#A67B5B] border-2 border-[#8D6447]" />
-                    <div className="w-6 h-6 rounded-full bg-[#A67B5B] border-2 border-[#8D6447]" />
+                  <div className="flex justify-between w-16 -mb-2 px-1">
+                    <div className="w-5 h-5 rounded-full bg-[#A67B5B]" />
+                    <div className="w-5 h-5 rounded-full bg-[#A67B5B]" />
                   </div>
-                  {/* Bear Head */}
-                  <div className="w-24 h-22 rounded-full bg-gradient-to-b from-[#B88B68] to-[#9E7252] shadow-md flex flex-col items-center justify-center relative z-10">
-                    <div className="flex gap-5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#3A2618]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#3A2618]" />
-                    </div>
-                    <div className="mt-1 w-6 h-4 rounded-full bg-[#E6CCB2] flex items-center justify-center">
-                      <span className="w-2.5 h-1.5 rounded-full bg-[#493748]" />
+                  <div className="w-20 h-18 rounded-full bg-gradient-to-b from-[#B88B68] to-[#9E7252] flex flex-col items-center justify-center z-10">
+                    <div className="flex gap-4">
+                      <span className="w-2 h-2 rounded-full bg-[#3A2618]" />
+                      <span className="w-2 h-2 rounded-full bg-[#3A2618]" />
                     </div>
                   </div>
-                  {/* Pastel Hoodie Body */}
-                  <div className="-mt-3 w-28 h-20 rounded-t-3xl rounded-b-2xl bg-gradient-to-b from-[#DCD5F3] to-[#B39DDB] shadow-md flex items-center justify-center">
-                    <span className="text-xs font-semibold text-[#493748]/70">♡</span>
-                  </div>
+                  <div className="-mt-2 w-24 h-16 rounded-t-3xl rounded-b-2xl bg-gradient-to-b from-[#DCD5F3] to-[#B39DDB]" />
                 </motion.div>
 
-                {/* Floating Heart Between Them */}
-                <motion.span
-                  animate={shouldReduceMotion ? {} : { scale: [1, 1.2, 1], y: [0, -8, 0] }}
-                  transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                  className="text-2xl sm:text-3xl mb-20"
-                >
-                  💖
-                </motion.span>
-
-                {/* Character 2: White Fluffy Teddy Bear with Pink Bow */}
+                {/* Budu: White Fluffy Bear with Pink Bow */}
                 <motion.div
-                  animate={shouldReduceMotion ? {} : { y: [0, -8, 0], rotate: [1, -1, 1] }}
-                  transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+                  animate={
+                    shouldReduceMotion
+                      ? {}
+                      : bearAction === 'dance'
+                      ? { y: [0, -12, 0], rotate: [5, -5, 5] }
+                      : { y: [0, -8, 0] }
+                  }
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
                   className="relative flex flex-col items-center"
                 >
-                  {/* Pink Bow */}
-                  <div className="absolute -top-3 right-3 rotate-12 flex items-center z-20">
-                    <div className="w-4 h-4 rounded-full bg-[#F48FB1]" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#F06292] -mx-1 z-10" />
-                    <div className="w-4 h-4 rounded-full bg-[#F48FB1]" />
+                  <div className="absolute -top-2 right-2 rotate-12 flex items-center z-20">
+                    <div className="w-3.5 h-3.5 rounded-full bg-[#F48FB1]" />
+                    <div className="w-2 h-2 rounded-full bg-[#F06292] -mx-0.5 z-10" />
+                    <div className="w-3.5 h-3.5 rounded-full bg-[#F48FB1]" />
                   </div>
-                  {/* White Ears */}
-                  <div className="flex justify-between w-20 -mb-3 px-1">
-                    <div className="w-6 h-6 rounded-full bg-[#FFF9F5] border-2 border-[#F8DCE8]" />
-                    <div className="w-6 h-6 rounded-full bg-[#FFF9F5] border-2 border-[#F8DCE8]" />
+                  <div className="flex justify-between w-16 -mb-2 px-1">
+                    <div className="w-5 h-5 rounded-full bg-[#FFF9F5] border border-[#F8DCE8]" />
+                    <div className="w-5 h-5 rounded-full bg-[#FFF9F5] border border-[#F8DCE8]" />
                   </div>
-                  {/* White Fluffy Head */}
-                  <div className="w-24 h-22 rounded-full bg-gradient-to-b from-white to-[#F8DCE8]/70 shadow-md flex flex-col items-center justify-center relative z-10">
-                    <div className="flex gap-5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#493748]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#493748]" />
-                    </div>
-                    <div className="flex gap-8 -mt-0.5">
-                      <span className="w-3 h-1.5 rounded-full bg-[#F48FB1]/60 blur-[1px]" />
-                      <span className="w-3 h-1.5 rounded-full bg-[#F48FB1]/60 blur-[1px]" />
+                  <div className="w-20 h-18 rounded-full bg-gradient-to-b from-white to-[#F8DCE8]/70 flex flex-col items-center justify-center z-10">
+                    <div className="flex gap-4">
+                      <span className="w-2 h-2 rounded-full bg-[#493748]" />
+                      <span className="w-2 h-2 rounded-full bg-[#493748]" />
                     </div>
                   </div>
-                  {/* Fluffy Body */}
-                  <div className="-mt-3 w-26 h-20 rounded-t-3xl rounded-b-2xl bg-gradient-to-b from-[#FFF9F5] to-[#F8DCE8] shadow-md" />
+                  <div className="-mt-2 w-22 h-16 rounded-t-3xl rounded-b-2xl bg-gradient-to-b from-[#FFF9F5] to-[#F8DCE8]" />
                 </motion.div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Optional Sharing Controls + Partner Dashboard Preview */}
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Optional Sharing (OFF by default) */}
-          <div className="glass-card rounded-[2rem] p-7">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#6B4E69]" />
-                <h3 className="font-display text-2xl font-semibold text-[#493748]">
-                  Optional Sharing
-                </h3>
+        {/* Module Navigation Pills */}
+        <div className="flex flex-wrap gap-2 justify-center mb-8">
+          {MODULES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setActiveTab(m.id)}
+              className={`rounded-full px-4 py-2 text-xs font-semibold cursor-pointer transition-all ${
+                activeTab === m.id
+                  ? 'bg-[#493748] text-[#FFF9F5] shadow-md'
+                  : 'bg-white/80 text-[#493748] hover:bg-[#F8DCE8]/65'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Active Module Stage */}
+        <div className="glass-card rounded-[2.25rem] p-6 sm:p-8 mb-8">
+          {activeTab === 'letters' && (
+            <div className="max-w-xl mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-3">
+                Love Notes &amp; Secret Letters 💌
+              </h3>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!newLetter.trim()) return;
+                  setLetters((p) => [{ id: `${Date.now()}`, text: newLetter.trim(), read: false }, ...p]);
+                  setNewLetter('');
+                }}
+                className="flex gap-2 mb-4"
+              >
+                <input
+                  type="text"
+                  value={newLetter}
+                  onChange={(e) => setNewLetter(e.target.value)}
+                  placeholder="Write a sweet note..."
+                  className="flex-1 rounded-full bg-white/90 border border-[#493748]/15 px-4 py-2 text-sm"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#493748] px-5 py-2 text-xs font-semibold text-white cursor-pointer"
+                >
+                  <Send className="h-3.5 w-3.5" /> Send
+                </button>
+              </form>
+              <div className="space-y-2.5">
+                {letters.map((l) => (
+                  <div key={l.id} className="rounded-2xl bg-white/85 p-4 text-sm text-[#493748] italic">
+                    “{l.text}”
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'carebox' && (
+            <div className="text-center max-w-lg mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-3">
+                Surprise Care Box 🎁
+              </h3>
+              <div className="flex flex-wrap justify-center gap-2 mb-4">
+                {['Virtual Roses 🌹', 'Warm Heating Pad 🔥', 'Chocolate Box 🍫'].map((gift) => (
+                  <button
+                    key={gift}
+                    type="button"
+                    onClick={() => setSurprises((p) => [gift, ...p])}
+                    className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#493748] hover:bg-[#F8DCE8] cursor-pointer"
+                  >
+                    <Gift className="h-3.5 w-3.5" /> Send {gift}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap justify-center gap-2">
+                {surprises.map((s, i) => (
+                  <span key={i} className="rounded-full bg-[#F8DCE8]/70 px-3.5 py-1.5 text-xs font-medium text-[#493748]">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'quiz' && (
+            <div className="text-center max-w-md mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-2">
+                How Well Do You Know Me? 💕
+              </h3>
+              <p className="text-sm text-[#493748]/80 mb-4">
+                What’s the best comfort on a tired evening?
+              </p>
+              <div className="space-y-2">
+                {['Warm tea & cozy blanket', 'Loud party', 'Skipping dinner'].map((opt, idx) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => {
+                      if (!quizAnswered && idx === 0) setQuizScore(1);
+                      setQuizAnswered(true);
+                    }}
+                    className="w-full rounded-2xl bg-white/85 px-4 py-2.5 text-sm font-medium text-[#493748] hover:bg-[#F8DCE8]/60 cursor-pointer"
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+              {quizAnswered && (
+                <p className="mt-4 text-sm font-semibold text-[#6B4E69]">
+                  Score: {quizScore}/1 💖
+                </p>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'games' && (
+            <div className="text-center max-w-xs mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-3">
+                Couple Tic-Tac-Toe
+              </h3>
+              <div className="grid grid-cols-3 gap-2">
+                {board.map((cell, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => handleCell(i)}
+                    className="h-16 rounded-2xl bg-white/90 text-2xl flex items-center justify-center shadow-sm cursor-pointer"
+                  >
+                    {cell}
+                  </button>
+                ))}
               </div>
               <button
                 type="button"
-                onClick={revokeAll}
-                className="text-xs font-semibold text-[#6B4E69] hover:underline cursor-pointer"
+                onClick={() => setBoard(Array(9).fill(null))}
+                className="mt-4 rounded-full bg-[#493748] px-5 py-2 text-xs font-semibold text-white cursor-pointer"
               >
-                Revoke All Access
+                Reset Board
               </button>
             </div>
-            <p className="text-xs text-[#493748]/70 mb-5">
-              Everything is OFF by default. Only what you explicitly enable is ever shared.
-            </p>
+          )}
 
-            <div className="space-y-3">
-              {SHARING_OPTIONS.map((opt) => {
-                const enabled = sharing[opt.id];
-                return (
-                  <label
-                    key={opt.id}
-                    className="flex items-center justify-between rounded-2xl bg-white/80 px-4 py-3 cursor-pointer border border-[#493748]/10"
-                  >
-                    <span className="text-sm font-medium text-[#493748]">
-                      {opt.label}
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={enabled}
-                      onChange={() => toggleShare(opt.id)}
-                      className="h-4 w-4 accent-[#493748] cursor-pointer"
-                    />
-                  </label>
-                );
-              })}
+          {activeTab === 'timeline' && (
+            <div className="max-w-md mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-3">
+                Our Little Timeline ✨
+              </h3>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!milestoneTitle.trim()) return;
+                  setMilestones((p) => [
+                    ...p,
+                    { id: `${Date.now()}`, title: milestoneTitle.trim(), date: 'Today' },
+                  ]);
+                  setMilestoneTitle('');
+                }}
+                className="flex gap-2 mb-4"
+              >
+                <input
+                  type="text"
+                  value={milestoneTitle}
+                  onChange={(e) => setMilestoneTitle(e.target.value)}
+                  placeholder="Add milestone..."
+                  className="flex-1 rounded-full bg-white/90 px-4 py-2 text-sm border border-[#493748]/15"
+                />
+                <button type="submit" className="rounded-full bg-[#493748] px-4 py-2 text-xs font-semibold text-white cursor-pointer">
+                  <Plus className="h-4 w-4" />
+                </button>
+              </form>
+              <ul className="space-y-2">
+                {milestones.map((m) => (
+                  <li key={m.id} className="rounded-2xl bg-white/85 px-4 py-2.5 text-sm text-[#493748]">
+                    <strong>{m.date}:</strong> {m.title}
+                  </li>
+                ))}
+              </ul>
             </div>
+          )}
+
+          {activeTab === 'challenges' && (
+            <div className="max-w-md mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-3">
+                Together Care Challenges 🌿
+              </h3>
+              <ul className="space-y-2.5">
+                {challenges.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setChallenges((p) =>
+                          p.map((x) => (x.id === c.id ? { ...x, done: !x.done } : x))
+                        )
+                      }
+                      className="w-full flex items-center gap-2.5 rounded-2xl bg-white/85 px-4 py-3 text-sm text-[#493748] cursor-pointer"
+                    >
+                      <span
+                        className={`h-5 w-5 rounded-full flex items-center justify-center border ${
+                          c.done ? 'bg-[#493748] border-[#493748] text-white' : 'border-[#493748]/30'
+                        }`}
+                      >
+                        {c.done && <Check className="h-3 w-3" />}
+                      </span>
+                      <span className={c.done ? 'line-through opacity-60' : ''}>{c.text}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {activeTab === 'dates' && (
+            <div className="max-w-md mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-3">
+                Virtual Date Corner 🎬
+              </h3>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!newDate.trim()) return;
+                  setDates((p) => [newDate.trim(), ...p]);
+                  setNewDate('');
+                }}
+                className="flex gap-2 mb-4"
+              >
+                <input
+                  type="text"
+                  value={newDate}
+                  onChange={(e) => setNewDate(e.target.value)}
+                  placeholder="Add date idea..."
+                  className="flex-1 rounded-full bg-white/90 px-4 py-2 text-sm border border-[#493748]/15"
+                />
+                <button type="submit" className="rounded-full bg-[#493748] px-4 py-2 text-xs font-semibold text-white cursor-pointer">
+                  Add
+                </button>
+              </form>
+              <ul className="space-y-2">
+                {dates.map((d, i) => (
+                  <li key={i} className="rounded-2xl bg-white/85 px-4 py-2.5 text-sm text-[#493748]">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {activeTab === 'memories' && (
+            <div className="max-w-md mx-auto">
+              <h3 className="font-display text-2xl font-semibold text-[#493748] mb-3">
+                Our Memory Book 📸
+              </h3>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!newMemory.trim()) return;
+                  setMemories((p) => [
+                    { id: `${Date.now()}`, caption: newMemory.trim(), date: 'Today' },
+                    ...p,
+                  ]);
+                  setNewMemory('');
+                }}
+                className="flex gap-2 mb-4"
+              >
+                <input
+                  type="text"
+                  value={newMemory}
+                  onChange={(e) => setNewMemory(e.target.value)}
+                  placeholder="Add a memory caption..."
+                  className="flex-1 rounded-full bg-white/90 px-4 py-2 text-sm border border-[#493748]/15"
+                />
+                <button type="submit" className="rounded-full bg-[#493748] px-4 py-2 text-xs font-semibold text-white cursor-pointer">
+                  Save
+                </button>
+              </form>
+              <div className="space-y-2">
+                {memories.map((m) => (
+                  <div key={m.id} className="rounded-2xl bg-white/85 p-3.5 text-sm text-[#493748]">
+                    <span className="text-xs font-semibold text-[#6B4E69]">{m.date}</span>
+                    <p>{m.caption}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'calendar' && (
+            <div className="text-center max-w-md mx-auto">
+              <Calendar className="h-8 w-8 mx-auto text-[#6B4E69] mb-2" />
+              <h3 className="font-display text-2xl font-semibold text-[#493748]">
+                Couple Cycle Calendar
+              </h3>
+              <p className="mt-2 text-sm text-[#493748]/80">
+                {sharing.dates
+                  ? 'Cycle date sharing is enabled in this preview.'
+                  : 'Cycle date sharing is OFF by default. Enable it below only if you wish to share.'}
+              </p>
+            </div>
+          )}
+
+          {activeTab === 'mood' && (
+            <div className="text-center max-w-md mx-auto">
+              <Sparkles className="h-8 w-8 mx-auto text-[#6B4E69] mb-2" />
+              <h3 className="font-display text-2xl font-semibold text-[#493748]">
+                Mood Support Connection
+              </h3>
+              <p className="mt-2 text-sm text-[#493748]/80">
+                {sharing.mood
+                  ? 'Mood sharing is ON: "Feeling cozy today — warm tea appreciated 💕"'
+                  : 'Mood sharing is OFF by default. Your moods remain private.'}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Consent & Privacy Controls */}
+        <div className="glass-card rounded-[2rem] p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-5 w-5 text-[#6B4E69]" />
+              <h3 className="font-display text-xl font-semibold text-[#493748]">
+                Partner Privacy &amp; Consent (OFF by Default)
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSharing({ mood: false, phase: false, dates: false, notes: false })}
+              className="text-xs font-semibold text-[#6B4E69] hover:underline cursor-pointer"
+            >
+              Revoke All Access
+            </button>
           </div>
-
-          {/* Partner Dashboard Preview */}
-          <div className="glass-card rounded-[2rem] p-7">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-[#6B4E69]" />
-                <h3 className="font-display text-2xl font-semibold text-[#493748]">
-                  Partner Dashboard Preview
-                </h3>
-              </div>
-              <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#DCD5F3]/75 text-[#493748]">
-                Sample Preview
-              </span>
-            </div>
-
-            <div className="space-y-3 text-sm">
-              <div className="rounded-2xl bg-white/80 p-3.5">
-                <p className="text-xs font-semibold text-[#6B4E69]">Shared Mood Update</p>
-                <p className="text-[#493748] mt-0.5">
-                  {sharing.mood
-                    ? 'Feeling a little tired today — extra warmth appreciated 💕'
-                    : 'Hidden (Mood sharing is currently OFF)'}
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/80 p-3.5">
-                <p className="text-xs font-semibold text-[#6B4E69]">Supportive Message</p>
-                <p className="text-[#493748] mt-0.5">
-                  “Take it easy today—I’ll bring your favorite warm tea tonight.”
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/80 p-3.5">
-                <p className="text-xs font-semibold text-[#6B4E69]">
-                  Ways to Support Your Partner
-                </p>
-                <p className="text-[#493748] mt-0.5">
-                  Offer a warm compress, check in gently, and give space for rest.
-                </p>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { id: 'mood', label: 'Mood updates' },
+              { id: 'phase', label: 'Cycle phase' },
+              { id: 'dates', label: 'Period dates' },
+              { id: 'notes', label: 'Wellness notes' },
+            ].map((opt) => (
+              <label
+                key={opt.id}
+                className="flex items-center justify-between rounded-2xl bg-white/85 px-4 py-3 text-xs sm:text-sm font-medium text-[#493748] cursor-pointer"
+              >
+                <span>{opt.label}</span>
+                <input
+                  type="checkbox"
+                  checked={sharing[opt.id]}
+                  onChange={() => setSharing((p) => ({ ...p, [opt.id]: !p[opt.id] }))}
+                  className="h-4 w-4 accent-[#493748] cursor-pointer"
+                />
+              </label>
+            ))}
           </div>
+          <p className="mt-3 flex items-center gap-1.5 text-[11px] text-[#493748]/65">
+            <Lock className="h-3.5 w-3.5" />
+            Private diary entries are never shared automatically. Backend authentication is required for live partner connections.
+          </p>
         </div>
       </div>
     </section>

@@ -6,10 +6,10 @@ import {
   Plus,
   RotateCcw,
   Check,
-  X,
   ArrowRight,
   ChevronRight,
 } from 'lucide-react';
+import WellnessGuideModal from './WellnessGuideModal';
 
 const CATEGORIES = [
   {
@@ -19,11 +19,31 @@ const CATEGORIES = [
     emoji: '🫖',
     bg: 'from-[#F8DCE8] via-[#FFF9F5] to-[#FFD9CE]/80',
     span: 'md:col-span-7',
-    tips: [
-      'Apply a warm water bag or heating pad to your lower abdomen for gentle comfort.',
-      'Try a comfortable resting position, such as lying on your side with knees tucked.',
-      'Slow, deep belly breathing can help your body feel more relaxed.',
-      'If pain feels severe or unusual, consider checking in with a healthcare professional.',
+    sections: [
+      {
+        icon: '🔥',
+        heading: 'A Little Warmth',
+        body: 'Cozy up with a warm water bag or heating pad on your lower abdomen for gentle comfort.',
+        highlight: 'Warmth helps muscles relax',
+      },
+      {
+        icon: '🛏️',
+        heading: 'Find Your Comfort',
+        body: 'Curl up on your side with your knees tucked—zero guilt, pure coziness!',
+        highlight: 'Rest is productive',
+      },
+      {
+        icon: '🌬️',
+        heading: 'Breathe and Relax',
+        body: 'Take 3 slow belly breaths in and out to help your body melt the tension.',
+        highlight: 'Slow, steady breathing',
+      },
+      {
+        icon: '🩺',
+        heading: 'When to Get Extra Care',
+        body: 'If cramps ever feel super intense or unusual, chatting with a healthcare professional is always smart.',
+        highlight: 'Your comfort matters',
+      },
     ],
   },
   {
@@ -33,11 +53,25 @@ const CATEGORIES = [
     emoji: '🍓',
     bg: 'from-[#C8DDCB]/80 via-[#FFF9F5] to-[#F8DCE8]/50',
     span: 'md:col-span-5',
-    tips: [
-      'Include colorful fruits and leafy greens for steady energy and fiber.',
-      'Pair iron-rich foods (like lentils, spinach, or beans) with vitamin C.',
-      'Snack on pumpkin seeds, walnuts, or almonds for comforting crunch.',
-      'Aim for balanced, warm meals that feel gentle on your digestion.',
+    sections: [
+      {
+        icon: '🍓',
+        heading: 'Colorful & Fresh',
+        body: 'Grab colorful berries, bananas, or leafy greens for a happy energy boost!',
+        highlight: 'Natural fiber & vitamins',
+      },
+      {
+        icon: '🥗',
+        heading: 'Iron-Rich Goodness',
+        body: 'Pair iron-rich goodies like lentils or spinach with a splash of vitamin C.',
+        highlight: 'Supports steady energy',
+      },
+      {
+        icon: '🌰',
+        heading: 'Crunchy & Cozy',
+        body: 'Munch on pumpkin seeds, walnuts, or almonds for a yummy, nourishing snack.',
+        highlight: 'Warm, gentle meals',
+      },
     ],
   },
   {
@@ -47,10 +81,19 @@ const CATEGORIES = [
     emoji: '💧',
     bg: 'from-[#DCD5F3]/80 via-[#FFF9F5] to-[#C8DDCB]/60',
     span: 'md:col-span-5',
-    tips: [
-      'Sip water steadily throughout the day at your own comfortable pace.',
-      'Warm herbal infusions (like chamomile or peppermint) also count toward fluids.',
-      'Adjust your daily goal based on your activity, climate, and thirst.',
+    sections: [
+      {
+        icon: '💧',
+        heading: 'Sip Steadily',
+        body: 'Keep your favorite cute bottle nearby and take little sips all day.',
+        highlight: 'At your own pace',
+      },
+      {
+        icon: '🍵',
+        heading: 'Warm Herbal Teas',
+        body: 'Warm chamomile or peppermint tea totally counts toward your daily hydration!',
+        highlight: 'Soothing & hydrating',
+      },
     ],
   },
   {
@@ -60,10 +103,19 @@ const CATEGORIES = [
     emoji: '🪷',
     bg: 'from-[#FFD9CE]/75 via-[#FFF9F5] to-[#DCD5F3]/70',
     span: 'md:col-span-7',
-    tips: [
-      'Try 5–10 minutes of gentle stretching or child’s pose.',
-      'Take a slow, unhurried walk in fresh air if your energy allows.',
-      'Listen to your body—rest is always okay if movement feels tiring.',
+    sections: [
+      {
+        icon: '🧘‍♀️',
+        heading: 'Soft Stretching',
+        body: 'Try 5–10 minutes of soft stretching or child’s pose on your mat.',
+        highlight: 'Gentle & restorative',
+      },
+      {
+        icon: '🚶‍♀️',
+        heading: 'Fresh Air Walk',
+        body: 'Take a slow, breezy walk outside if you feel up for fresh air—and resting is 100% okay too.',
+        highlight: 'Listen to your energy',
+      },
     ],
   },
   {
@@ -73,10 +125,19 @@ const CATEGORIES = [
     emoji: '🌙',
     bg: 'from-[#DCD5F3]/85 via-[#F8DCE8]/60 to-[#FFF9F5]',
     span: 'md:col-span-6',
-    tips: [
-      'Try 4-7-8 breathing: inhale 4s, hold 7s, exhale slowly for 8s.',
-      'Play soft ambient or lo-fi rain sounds to create a calm atmosphere.',
-      'Dim screens 30 minutes before bed and keep your room cool and cozy.',
+    sections: [
+      {
+        icon: '🌬️',
+        heading: 'Breathe and Relax',
+        body: 'Try 4-7-8 breathing: breathe in 4s, hold 7s, sigh it out for 8s.',
+        highlight: 'Calms the nervous system',
+      },
+      {
+        icon: '📵',
+        heading: 'Cozy Wind-Down',
+        body: 'Dim your screens 30 mins before bed, play soft rain sounds, and snuggle into your favorite blanket.',
+        highlight: 'Peaceful rest',
+      },
     ],
   },
   {
@@ -86,10 +147,19 @@ const CATEGORIES = [
     emoji: '💖',
     bg: 'from-[#F8DCE8]/85 via-[#FFD9CE]/50 to-[#FFF9F5]',
     span: 'md:col-span-6',
-    tips: [
-      'Repeat a gentle affirmation: "I honor my pace and my feelings today."',
-      'Jot down three things you are grateful for or how your heart feels.',
-      'Treat yourself with the same kindness you would offer a close friend.',
+    sections: [
+      {
+        icon: '💖',
+        heading: 'Kind Affirmations',
+        body: 'Tell yourself: "I’m doing my best, and my feelings are totally valid."',
+        highlight: 'Be gentle with yourself',
+      },
+      {
+        icon: '📓',
+        heading: 'Little Joy Notes',
+        body: 'Doodle or jot down 3 little things that made you smile today.',
+        highlight: 'Every phase matters',
+      },
     ],
   },
 ];
@@ -110,9 +180,34 @@ const REMINDERS = [
   'These wellness ideas are for general comfort and self-care, not medical advice.',
 ];
 
-export default function SelfCareWorld() {
+export default function SelfCareWorld({
+  selectedMood = 'happy',
+  selectedSymptoms = [],
+  flowLevel = null,
+}) {
   const shouldReduceMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState(null);
+
+  const recommendedIds = new Set();
+  if (selectedSymptoms.includes('Cramps') || flowLevel === 'Heavy') {
+    recommendedIds.add('cramps');
+    recommendedIds.add('hydration');
+  }
+  if (selectedSymptoms.includes('Bloating')) {
+    recommendedIds.add('food');
+    recommendedIds.add('hydration');
+  }
+  if (
+    selectedSymptoms.includes('Headache') ||
+    selectedSymptoms.includes('Fatigue') ||
+    selectedMood === 'tired'
+  ) {
+    recommendedIds.add('sleep');
+    recommendedIds.add('movement');
+  }
+  if (['sad', 'irritated', 'emotional', 'pain'].includes(selectedMood)) {
+    recommendedIds.add('emotional');
+  }
 
   // Hydration Tracker state
   const [waterGoal, setWaterGoal] = useState(8);
@@ -202,6 +297,11 @@ export default function SelfCareWorld() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
+                    {recommendedIds.has(cat.id) && (
+                      <span className="inline-block mb-2 rounded-full bg-[#F48FB1]/25 px-3 py-0.5 text-[11px] font-semibold text-[#493748]">
+                        Recommended for you 💕
+                      </span>
+                    )}
                     <h3 className="font-display text-2xl font-semibold text-[#493748]">
                       {cat.title}
                     </h3>
@@ -381,52 +481,11 @@ export default function SelfCareWorld() {
           </div>
         </div>
 
-        {/* Category Detail Modal */}
-        <AnimatePresence>
-          {activeCategory && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#493748]/30 backdrop-blur-sm p-4"
-              onClick={() => setActiveCategory(null)}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.94, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94, y: 12 }}
-                onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-md rounded-[2rem] bg-[#FFF9F5] p-7 shadow-2xl border border-white"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-4xl">{activeCategory.emoji}</span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveCategory(null)}
-                    aria-label="Close"
-                    className="h-9 w-9 rounded-full bg-[#F8DCE8]/70 flex items-center justify-center text-[#493748] hover:bg-[#F8DCE8] cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-semibold text-[#493748]">
-                  {activeCategory.title}
-                </h3>
-                <p className="mt-1 text-sm text-[#493748]/75">{activeCategory.short}</p>
-                <ul className="mt-4 space-y-2.5">
-                  {activeCategory.tips.map((tip) => (
-                    <li
-                      key={tip}
-                      className="rounded-2xl bg-white/85 px-4 py-2.5 text-xs sm:text-sm text-[#493748] border border-[#493748]/10"
-                    >
-                      {tip}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Editorial Wellness Guide Modal */}
+        <WellnessGuideModal
+          guide={activeCategory}
+          onClose={() => setActiveCategory(null)}
+        />
       </section>
 
       <footer className="border-t border-[#493748]/10 bg-[#FFF9F5] py-10 px-6">
