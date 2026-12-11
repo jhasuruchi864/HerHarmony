@@ -1,87 +1,145 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Sparkles, RotateCcw, Heart } from 'lucide-react';
 
 const MOODS = [
   {
     id: 'happy',
     label: 'Happy',
-    emoji: '🥰',
-    pos: 'top-2 left-4 sm:top-6 sm:left-16',
+    emoji: '😊',
+    pos: 'top-2 left-3 sm:top-6 sm:left-12',
     eyes: 'happy',
     mouth: 'smile',
-    message: 'Your light is radiant today! Savor this joy and let it nourish your whole week.',
+    message: 'Keep shining, beautiful!',
     delay: 0,
   },
   {
     id: 'tired',
     label: 'Tired',
     emoji: '😴',
-    pos: 'top-28 -left-1 sm:top-36 sm:left-2',
+    pos: 'top-28 -left-1 sm:top-36 sm:left-0',
     eyes: 'sleepy',
     mouth: 'small',
-    message: 'Rest is productive too. Wrap yourself in something cozy and let your body recharge.',
+    message: 'Take a little rest. You deserve it.',
     delay: 0.4,
   },
   {
     id: 'sad',
     label: 'Sad',
     emoji: '😢',
-    pos: 'bottom-6 left-4 sm:bottom-8 sm:left-16',
+    pos: 'bottom-6 left-3 sm:bottom-8 sm:left-12',
     eyes: 'sad',
     mouth: 'frown',
-    message: 'It’s okay to feel tender. Be gentle with yourself—every storm softens into spring.',
+    message: "It's okay to have difficult days.",
     delay: 0.8,
   },
   {
     id: 'irritated',
     label: 'Irritated',
-    emoji: '😤',
-    pos: 'top-2 right-4 sm:top-6 sm:right-16',
+    emoji: '😠',
+    pos: 'top-2 right-3 sm:top-6 sm:right-12',
     eyes: 'intense',
     mouth: 'small',
-    message: 'Take three slow, deep breaths. Your boundaries and feelings are completely valid.',
+    message: 'Take a breath. Give yourself some space.',
     delay: 0.2,
   },
   {
     id: 'emotional',
     label: 'Emotional',
     emoji: '🥹',
-    pos: 'top-28 -right-1 sm:top-36 sm:right-2',
+    pos: 'top-28 -right-1 sm:top-36 sm:right-0',
     eyes: 'happy',
     mouth: 'o',
-    message: 'Feeling deeply is a superpower. Let your heart speak without judgment today.',
+    message: 'Your feelings are valid.',
     delay: 0.6,
   },
   {
     id: 'pain',
     label: 'In Pain',
-    emoji: '😣',
-    pos: 'bottom-6 right-4 sm:bottom-8 sm:right-16',
+    emoji: '💗',
+    pos: 'bottom-6 right-3 sm:bottom-8 sm:right-12',
     eyes: 'wince',
     mouth: 'frown',
-    message: 'Sending you extra warmth. Grab a warm compress, sip herbal tea, and take it slow.',
+    message: 'Be gentle with yourself today.',
     delay: 1.0,
   },
 ];
 
+const SYMPTOMS = [
+  'Cramps',
+  'Bloating',
+  'Headache',
+  'Fatigue',
+  'Breast Tenderness',
+];
+
+const FLOW_LEVELS = ['Light', 'Medium', 'Heavy'];
+
 export default function MoodExperience() {
+  const shouldReduceMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState('happy');
+  const [selectedSymptoms, setSelectedSymptoms] = useState([]);
+  const [flowLevel, setFlowLevel] = useState(null);
+  const [previewNotice, setPreviewNotice] = useState('');
+
   const activeMood = MOODS.find((m) => m.id === selectedId) || MOODS[0];
+
+  const toggleSymptom = (symptom) => {
+    setPreviewNotice('');
+    setSelectedSymptoms((prev) =>
+      prev.includes(symptom) ? prev.filter((s) => s !== symptom) : [...prev, symptom]
+    );
+  };
+
+  const handleSavePreview = () => {
+    setPreviewNotice(
+      'Temporary preview only: no backend is connected yet, so this mood & symptom check-in is not saved.'
+    );
+  };
+
+  const handleReset = () => {
+    setSelectedId('happy');
+    setSelectedSymptoms([]);
+    setFlowLevel(null);
+    setPreviewNotice('');
+  };
 
   return (
     <section
       id="mood"
-      className="relative py-24 sm:py-28 px-6 bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8]/30 to-[#FFF9F5] overflow-hidden"
+      className="relative py-24 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8]/45 to-[#DCD5F3]/35 overflow-hidden"
     >
-      <div className="mx-auto max-w-4xl text-center">
-        <span className="inline-block rounded-full bg-[#DCD5F3]/75 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#493748]">
-          Emotional Check-In
+      {/* Soft Sunlight Glow */}
+      <div className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-80 w-[560px] rounded-full bg-[#FFD9CE]/45 blur-[110px]" />
+
+      {/* Decorative Floating Butterflies & Sparkles */}
+      <motion.span
+        aria-hidden="true"
+        animate={shouldReduceMotion ? {} : { y: [0, -10, 0], x: [0, 6, 0] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none hidden sm:block absolute top-24 left-[14%] text-2xl opacity-80"
+      >
+        🦋
+      </motion.span>
+      <motion.span
+        aria-hidden="true"
+        animate={shouldReduceMotion ? {} : { y: [0, -12, 0], x: [0, -6, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
+        className="pointer-events-none hidden sm:block absolute top-32 right-[14%] text-2xl opacity-80"
+      >
+        🦋
+      </motion.span>
+
+      <div className="relative z-10 mx-auto max-w-4xl text-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCD5F3]/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#493748]">
+          <Sparkles className="h-3.5 w-3.5" />
+          Mood Garden
         </span>
         <h2 className="mt-4 font-display text-3xl sm:text-5xl font-semibold text-[#493748]">
-          How&apos;s Your Heart Today?
+          How Are You Feeling Today?
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-[#493748]/75">
-          Tap a floating bubble to check in with yourself.
+        <p className="mt-3 text-sm sm:text-base text-[#493748]/80 max-w-xl mx-auto">
+          Every emotion matters. Take a little moment for yourself.
         </p>
 
         {/* Interactive Mascot & Floating Bubbles Stage */}
@@ -92,13 +150,23 @@ export default function MoodExperience() {
               <motion.button
                 key={mood.id}
                 type="button"
-                onClick={() => setSelectedId(mood.id)}
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3.6, repeat: Infinity, delay: mood.delay, ease: 'easeInOut' }}
+                onClick={() => {
+                  setSelectedId(mood.id);
+                  setPreviewNotice('');
+                }}
+                animate={shouldReduceMotion ? {} : { y: [0, -8, 0] }}
+                transition={{
+                  duration: 3.6,
+                  repeat: Infinity,
+                  delay: mood.delay,
+                  ease: 'easeInOut',
+                }}
+                whileHover={shouldReduceMotion ? {} : { scale: 1.08 }}
+                whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
                 className={`absolute ${mood.pos} z-20 flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-card transition-all duration-300 cursor-pointer ${
                   isSelected
-                    ? 'ring-4 ring-[#F48FB1]/70 scale-110 bg-white/90 shadow-[0_0_30px_rgba(244,143,177,0.55)]'
-                    : 'hover:scale-105 opacity-90'
+                    ? 'ring-4 ring-[#F48FB1]/80 scale-110 bg-white/95 shadow-[0_0_32px_rgba(244,143,177,0.6)]'
+                    : 'hover:bg-white/80 opacity-95'
                 }`}
               >
                 <span className="text-2xl sm:text-3xl mb-0.5">{mood.emoji}</span>
@@ -109,13 +177,31 @@ export default function MoodExperience() {
             );
           })}
 
-          {/* Continuously Floating 3D-Styled Mascot */}
+          {/* Continuously Floating 3D-Styled Plush Mascot */}
           <motion.div
-            animate={{ y: [0, -12, 0] }}
+            animate={shouldReduceMotion ? {} : { y: [0, -12, 0] }}
             transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
             className="relative z-10 flex flex-col items-center"
           >
-            <div className="relative w-36 h-40 sm:w-44 sm:h-48 rounded-[50%_50%_45%_45%] bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8] to-[#DCD5F3] shadow-[0_24px_50px_rgba(220,213,243,0.9),inset_0_-10px_20px_rgba(255,255,255,0.85)] flex flex-col items-center justify-center">
+            {/* Blooming Garden Flowers under Mascot */}
+            <motion.span
+              aria-hidden="true"
+              animate={shouldReduceMotion ? {} : { scale: [1, 1.08, 1] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -bottom-1 -left-10 text-2xl sm:text-3xl select-none"
+            >
+              🌸
+            </motion.span>
+            <motion.span
+              aria-hidden="true"
+              animate={shouldReduceMotion ? {} : { scale: [1, 1.08, 1] }}
+              transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
+              className="absolute -bottom-1 -right-10 text-2xl sm:text-3xl select-none"
+            >
+              🪻
+            </motion.span>
+
+            <div className="relative w-36 h-40 sm:w-44 sm:h-48 rounded-[50%_50%_45%_45%] bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8] to-[#DCD5F3] shadow-[0_24px_50px_rgba(73,55,72,0.16),inset_0_-10px_20px_rgba(255,255,255,0.85)] flex flex-col items-center justify-center">
               {/* Pink Bow */}
               <div className="absolute -top-3 left-6 -rotate-12 flex items-center">
                 <div className="w-5 h-5 rounded-full bg-[#F48FB1]" />
@@ -137,7 +223,9 @@ export default function MoodExperience() {
                     <span className="w-3.5 h-2 border-b-[3px] border-[#493748] rounded-b-full" />
                   </>
                 )}
-                {(activeMood.eyes === 'sad' || activeMood.eyes === 'wince' || activeMood.eyes === 'intense') && (
+                {(activeMood.eyes === 'sad' ||
+                  activeMood.eyes === 'wince' ||
+                  activeMood.eyes === 'intense') && (
                   <>
                     <span className="w-2.5 h-2.5 rounded-full bg-[#493748]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#493748]" />
@@ -147,8 +235,8 @@ export default function MoodExperience() {
 
               {/* Blushing Cheeks */}
               <div className="flex items-center gap-9 mt-1">
-                <span className="w-3.5 h-2 rounded-full bg-[#F48FB1]/65 blur-[1px]" />
-                <span className="w-3.5 h-2 rounded-full bg-[#F48FB1]/65 blur-[1px]" />
+                <span className="w-3.5 h-2 rounded-full bg-[#F48FB1]/70 blur-[1px]" />
+                <span className="w-3.5 h-2 rounded-full bg-[#F48FB1]/70 blur-[1px]" />
               </div>
 
               {/* Dynamic Mouth */}
@@ -170,23 +258,114 @@ export default function MoodExperience() {
               <div className="mt-2 text-2xl sm:text-3xl">💖</div>
             </div>
 
-            <div className="mt-3 w-40 h-5 rounded-full bg-[#DCD5F3]/50 blur-sm" />
+            <div className="mt-3 w-40 h-5 rounded-full bg-[#493748]/10 blur-sm" />
           </motion.div>
         </div>
 
-        {/* Supportive Message Pill */}
+        {/* Selected Mood & Supportive Message */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeMood.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.35 }}
-            className="mx-auto mt-4 max-w-lg glass-pill rounded-3xl px-6 py-4 text-sm sm:text-base text-[#493748] font-medium"
+            transition={{ duration: 0.3 }}
+            className="mx-auto mt-4 max-w-lg glass-pill rounded-3xl px-6 py-4"
           >
-            {activeMood.message}
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#6B4E69]">
+              Selected Mood: {activeMood.label} {activeMood.emoji}
+            </p>
+            <p className="mt-1 text-sm sm:text-base text-[#493748] font-medium">
+              {activeMood.message}
+            </p>
           </motion.div>
         </AnimatePresence>
+
+        {/* Period Symptom Tracking Preview */}
+        <div className="mt-12 mx-auto max-w-2xl glass-card rounded-[2rem] p-6 sm:p-8 text-left">
+          <h3 className="font-display text-2xl font-semibold text-[#493748] text-center">
+            How Is Your Body Feeling?
+          </h3>
+
+          <div className="mt-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#493748]/70 mb-3">
+              Symptoms
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {SYMPTOMS.map((symptom) => {
+                const active = selectedSymptoms.includes(symptom);
+                return (
+                  <button
+                    key={symptom}
+                    type="button"
+                    onClick={() => toggleSymptom(symptom)}
+                    className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#493748] text-[#FFF9F5] shadow-md'
+                        : 'bg-white/75 text-[#493748] hover:bg-[#F8DCE8]/70 border border-[#493748]/10'
+                    }`}
+                  >
+                    {symptom}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#493748]/70 mb-3">
+              Flow
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {FLOW_LEVELS.map((level) => {
+                const active = flowLevel === level;
+                return (
+                  <button
+                    key={level}
+                    type="button"
+                    onClick={() => {
+                      setFlowLevel(level);
+                      setPreviewNotice('');
+                    }}
+                    className={`rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                      active
+                        ? 'bg-gradient-to-r from-[#F48FB1] to-[#CE93D8] text-white shadow-md'
+                        : 'bg-white/75 text-[#493748] hover:bg-[#DCD5F3]/60 border border-[#493748]/10'
+                    }`}
+                  >
+                    {level}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={handleSavePreview}
+              className="inline-flex items-center gap-2 rounded-full bg-[#493748] px-6 py-3 text-sm font-semibold text-[#FFF9F5] shadow-md transition-transform hover:scale-[1.03] cursor-pointer"
+            >
+              <Heart className="h-4 w-4 text-[#F8DCE8]" />
+              Save My Mood
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex items-center gap-2 rounded-full bg-white/80 px-6 py-3 text-sm font-semibold text-[#493748] border border-[#493748]/15 transition-colors hover:bg-[#F8DCE8]/50 cursor-pointer"
+            >
+              <RotateCcw className="h-4 w-4" />
+              Reset Selection
+            </button>
+          </div>
+
+          {previewNotice && (
+            <p className="mt-4 text-center text-xs sm:text-sm text-[#6B4E69] bg-[#F8DCE8]/55 rounded-2xl px-4 py-2.5">
+              {previewNotice}
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
