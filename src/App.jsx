@@ -17,6 +17,7 @@ import ProductsDiscovery from './components/ProductsDiscovery';
 import HappyBreakZone from './components/HappyBreakZone';
 import WellnessAssistant from './components/WellnessAssistant';
 import WellnessSanctuary from './components/WellnessSanctuary';
+import Footer from './components/Footer';
 
 const STUDIO_TOOLS = [
   { id: 'planner', label: 'Life Planner' },
@@ -125,6 +126,7 @@ export default function App() {
         {/* 9. AI Wellness Companion */}
         <WellnessAssistant />
       </main>
+      <Footer />
     </div>
   );
 }
