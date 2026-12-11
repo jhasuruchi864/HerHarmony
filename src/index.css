@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #F8DCE8;
+  --color-lavender: #DCD5F3;
+  --color-cream: #FFF9F5;
+  --color-sage: #C8DDCB;
+  --color-plum: #493748;
+  --color-peach: #FFD9CE;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFF9F5;
+    color: #493748;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.glass-pill {
+  background: rgba(255, 249, 245, 0.58);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 36px -8px rgba(73, 55, 72, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.glass-card {
+  background: rgba(255, 249, 245, 0.68);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 20px 50px -15px rgba(73, 55, 72, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}

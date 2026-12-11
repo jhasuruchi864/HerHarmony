@@ -1,0 +1,19 @@
+import Navbar from './components/Navbar';
+import HeroGarden from './components/HeroGarden';
+import MoodExperience from './components/MoodExperience';
+import CycleFlower from './components/CycleFlower';
+import SelfCareWorld from './components/SelfCareWorld';
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-[#FFF9F5] text-[#493748]">
+      <Navbar />
+      <main>
+        <HeroGarden />
+        <MoodExperience />
+        <CycleFlower />
+        <SelfCareWorld />
+      </main>
+    </div>
+  );
+}
