@@ -4,6 +4,7 @@ import MoodExperience from './components/MoodExperience';
 import CycleFlower from './components/CycleFlower';
 import SelfCareWorld from './components/SelfCareWorld';
 import PartnerConnect from './components/PartnerConnect';
+import ProductsDiscovery from './components/ProductsDiscovery';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <MoodExperience />
         <CycleFlower />
         <PartnerConnect />
+        <ProductsDiscovery />
         <SelfCareWorld />
       </main>
     </div>
