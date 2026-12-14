@@ -20,6 +20,7 @@ const ProductsDiscovery = lazy(() => import('./components/ProductsDiscovery'));
 const PartnerConnect = lazy(() => import('./components/PartnerConnect'));
 const HappyBreakZone = lazy(() => import('./components/HappyBreakZone'));
 const WellnessAssistant = lazy(() => import('./components/WellnessAssistant'));
+const AuthPage = lazy(() => import('./components/AuthPage'));
 
 const STUDIO_TOOLS = [
   { id: 'planner', label: 'Life Planner' },
@@ -34,15 +35,52 @@ const STUDIO_TOOLS = [
 ];
 
 export default function App() {
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('hh_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [activeView, setActiveView] = useState('home');
   const [selectedMood, setSelectedMood] = useState('happy');
   const [selectedSymptoms, setSelectedSymptoms] = useState([]);
   const [flowLevel, setFlowLevel] = useState(null);
   const [activeTool, setActiveTool] = useState('planner');
 
+  const handleAuthSuccess = (userData) => {
+    setUser(userData);
+    try {
+      localStorage.setItem('hh_user', JSON.stringify(userData));
+    } catch {}
+    setActiveView('home');
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    try {
+      localStorage.removeItem('hh_user');
+    } catch {}
+  };
+
+  if (!user) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#FFF9F5] flex items-center justify-center text-sm text-[#6B4E69]">
+            Loading HerHarmony... 🌸
+          </div>
+        }
+      >
+        <AuthPage initialMode="login" onAuthSuccess={handleAuthSuccess} />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#FFF9F5] text-[#493748] flex flex-col">
-      <Navbar activeView={activeView} onNavigate={setActiveView} />
+      <Navbar activeView={activeView} onNavigate={setActiveView} onLogout={handleLogout} />
 
       <main className="flex-1">
         {activeView === 'home' && (
@@ -141,6 +179,13 @@ export default function App() {
               <HappyBreakZone />
               <WellnessAssistant />
             </div>
+          )}
+
+          {(activeView === 'login' || activeView === 'signup') && (
+            <AuthPage
+              initialMode={activeView}
+              onBack={() => setActiveView('home')}
+            />
           )}
         </Suspense>
       </main>

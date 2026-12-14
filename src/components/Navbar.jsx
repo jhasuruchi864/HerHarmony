@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { id: 'break-zone', label: 'Break Zone' },
 ];
 
-export default function Navbar({ activeView = 'home', onNavigate }) {
+export default function Navbar({ activeView = 'home', onNavigate, onLogout }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -80,29 +80,41 @@ export default function Navbar({ activeView = 'home', onNavigate }) {
             ))}
           </ul>
 
-          {/* Auth Buttons */}
+          {/* Auth / Logout Button */}
           <div className="hidden md:flex items-center gap-2.5">
-            <a
-              href="/login"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="px-4 py-2 text-sm font-medium text-[#493748] rounded-full transition-all duration-300 hover:bg-[#DCD5F3]/50"
-            >
-              Login
-            </a>
-            <a
-              href="/signup"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#493748] to-[#634B61] px-5 py-2 text-sm font-semibold text-[#FFF9F5] shadow-md shadow-[#493748]/15 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#F8DCE8]" />
-              Sign Up
-            </a>
+            {onLogout ? (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="px-5 py-2 text-sm font-semibold text-[#493748] rounded-full bg-[#F8DCE8]/70 hover:bg-[#F8DCE8] transition-all cursor-pointer"
+              >
+                Logout
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate?.('login');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="px-4 py-2 text-sm font-medium text-[#493748] rounded-full transition-all duration-300 hover:bg-[#DCD5F3]/50 cursor-pointer"
+                >
+                  Login
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate?.('signup');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#493748] to-[#634B61] px-5 py-2 text-sm font-semibold text-[#FFF9F5] shadow-md shadow-[#493748]/15 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg cursor-pointer"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#F8DCE8]" />
+                  Sign Up
+                </button>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Toggle */}

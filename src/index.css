@@ -12,6 +12,10 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light only;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #FFF9F5;
