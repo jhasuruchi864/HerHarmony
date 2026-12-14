@@ -1,23 +1,25 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import HeroGarden from './components/HeroGarden';
 import MoodExperience from './components/MoodExperience';
 import CycleFlower from './components/CycleFlower';
-import CycleSyncPlanner from './components/CycleSyncPlanner';
-import EmergencyKit from './components/EmergencyKit';
-import SecretDiary from './components/SecretDiary';
-import NutritionGarden from './components/NutritionGarden';
-import BodyInsights from './components/BodyInsights';
-import LearningLibrary from './components/LearningLibrary';
-import ReminderStudio from './components/ReminderStudio';
-import DoctorReport from './components/DoctorReport';
-import SelfCareWorld from './components/SelfCareWorld';
-import PartnerConnect from './components/PartnerConnect';
-import ProductsDiscovery from './components/ProductsDiscovery';
-import HappyBreakZone from './components/HappyBreakZone';
-import WellnessAssistant from './components/WellnessAssistant';
-import WellnessSanctuary from './components/WellnessSanctuary';
 import Footer from './components/Footer';
+
+// Lazy-loaded views for faster initial load
+const SelfCareWorld = lazy(() => import('./components/SelfCareWorld'));
+const CycleSyncPlanner = lazy(() => import('./components/CycleSyncPlanner'));
+const EmergencyKit = lazy(() => import('./components/EmergencyKit'));
+const SecretDiary = lazy(() => import('./components/SecretDiary'));
+const NutritionGarden = lazy(() => import('./components/NutritionGarden'));
+const BodyInsights = lazy(() => import('./components/BodyInsights'));
+const LearningLibrary = lazy(() => import('./components/LearningLibrary'));
+const ReminderStudio = lazy(() => import('./components/ReminderStudio'));
+const DoctorReport = lazy(() => import('./components/DoctorReport'));
+const WellnessSanctuary = lazy(() => import('./components/WellnessSanctuary'));
+const ProductsDiscovery = lazy(() => import('./components/ProductsDiscovery'));
+const PartnerConnect = lazy(() => import('./components/PartnerConnect'));
+const HappyBreakZone = lazy(() => import('./components/HappyBreakZone'));
+const WellnessAssistant = lazy(() => import('./components/WellnessAssistant'));
 
 const STUDIO_TOOLS = [
   { id: 'planner', label: 'Life Planner' },
@@ -32,100 +34,117 @@ const STUDIO_TOOLS = [
 ];
 
 export default function App() {
+  const [activeView, setActiveView] = useState('home');
   const [selectedMood, setSelectedMood] = useState('happy');
   const [selectedSymptoms, setSelectedSymptoms] = useState([]);
   const [flowLevel, setFlowLevel] = useState(null);
   const [activeTool, setActiveTool] = useState('planner');
 
   return (
-    <div className="min-h-screen bg-[#FFF9F5] text-[#493748]">
-      <Navbar />
-      <main>
-        {/* 1. Hero */}
-        <HeroGarden />
+    <div className="min-h-screen bg-[#FFF9F5] text-[#493748] flex flex-col">
+      <Navbar activeView={activeView} onNavigate={setActiveView} />
 
-        {/* 2. Mood & Body Check-In */}
-        <MoodExperience
-          selectedId={selectedMood}
-          onSelectMood={setSelectedMood}
-          selectedSymptoms={selectedSymptoms}
-          onChangeSymptoms={setSelectedSymptoms}
-          flowLevel={flowLevel}
-          onChangeFlow={setFlowLevel}
-        />
-
-        {/* 3. Cycle Rhythm */}
-        <CycleFlower />
-
-        {/* 4. Period Self-Care World */}
-        <SelfCareWorld
-          selectedMood={selectedMood}
-          selectedSymptoms={selectedSymptoms}
-          flowLevel={flowLevel}
-        />
-
-        {/* 5. Structured Wellness Studio Hub */}
-        <section id="studio" className="py-20 px-4 sm:px-6 bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8]/25 to-[#FFF9F5]">
-          <div className="mx-auto max-w-6xl text-center mb-8">
-            <span className="inline-block rounded-full bg-[#DCD5F3]/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#493748]">
-              Wellness Studio
-            </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-semibold text-[#493748]">
-              Your Everyday Care Toolkit
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#493748]/75">
-              Choose a tool below—everything organized in one calm space.
-            </p>
-
-            <div className="mt-7 flex flex-wrap justify-center gap-2">
-              {STUDIO_TOOLS.map((tool) => (
-                <button
-                  key={tool.id}
-                  type="button"
-                  onClick={() => setActiveTool(tool.id)}
-                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    activeTool === tool.id
-                      ? 'bg-[#493748] text-[#FFF9F5] shadow-md'
-                      : 'bg-white/85 text-[#493748] hover:bg-[#F8DCE8]/70 border border-white'
-                  }`}
-                >
-                  {tool.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {activeTool === 'planner' && <CycleSyncPlanner />}
-          {activeTool === 'kit' && <EmergencyKit />}
-          {activeTool === 'diary' && <SecretDiary />}
-          {activeTool === 'nutrition' && <NutritionGarden />}
-          {activeTool === 'insights' && (
-            <BodyInsights selectedMood={selectedMood} selectedSymptoms={selectedSymptoms} />
-          )}
-          {activeTool === 'library' && <LearningLibrary />}
-          {activeTool === 'reminders' && <ReminderStudio />}
-          {activeTool === 'report' && (
-            <DoctorReport
-              selectedMood={selectedMood}
+      <main className="flex-1">
+        {activeView === 'home' && (
+          <>
+            <HeroGarden />
+            <MoodExperience
+              selectedId={selectedMood}
+              onSelectMood={setSelectedMood}
               selectedSymptoms={selectedSymptoms}
+              onChangeSymptoms={setSelectedSymptoms}
               flowLevel={flowLevel}
+              onChangeFlow={setFlowLevel}
             />
+            <CycleFlower />
+          </>
+        )}
+
+        <Suspense
+          fallback={
+            <div className="py-32 text-center text-sm font-medium text-[#6B4E69]">
+              Loading your wellness space... 🌸
+            </div>
+          }
+        >
+          {activeView === 'wellness' && (
+            <div className="pt-16">
+              <SelfCareWorld
+                selectedMood={selectedMood}
+                selectedSymptoms={selectedSymptoms}
+                flowLevel={flowLevel}
+              />
+              <section
+                id="studio"
+                className="py-20 px-4 sm:px-6 bg-gradient-to-b from-[#FFF9F5] via-[#F8DCE8]/25 to-[#FFF9F5]"
+              >
+                <div className="mx-auto max-w-6xl text-center mb-8">
+                  <span className="inline-block rounded-full bg-[#DCD5F3]/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#493748]">
+                    Wellness Studio
+                  </span>
+                  <h2 className="mt-3 font-display text-3xl sm:text-5xl font-semibold text-[#493748]">
+                    Your Everyday Care Toolkit
+                  </h2>
+                  <div className="mt-7 flex flex-wrap justify-center gap-2">
+                    {STUDIO_TOOLS.map((tool) => (
+                      <button
+                        key={tool.id}
+                        type="button"
+                        onClick={() => setActiveTool(tool.id)}
+                        className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                          activeTool === tool.id
+                            ? 'bg-[#493748] text-[#FFF9F5] shadow-md'
+                            : 'bg-white/85 text-[#493748] hover:bg-[#F8DCE8]/70 border border-white'
+                        }`}
+                      >
+                        {tool.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {activeTool === 'planner' && <CycleSyncPlanner />}
+                {activeTool === 'kit' && <EmergencyKit />}
+                {activeTool === 'diary' && <SecretDiary />}
+                {activeTool === 'nutrition' && <NutritionGarden />}
+                {activeTool === 'insights' && (
+                  <BodyInsights selectedMood={selectedMood} selectedSymptoms={selectedSymptoms} />
+                )}
+                {activeTool === 'library' && <LearningLibrary />}
+                {activeTool === 'reminders' && <ReminderStudio />}
+                {activeTool === 'report' && (
+                  <DoctorReport
+                    selectedMood={selectedMood}
+                    selectedSymptoms={selectedSymptoms}
+                    flowLevel={flowLevel}
+                  />
+                )}
+                {activeTool === 'sanctuary' && <WellnessSanctuary />}
+              </section>
+            </div>
           )}
-          {activeTool === 'sanctuary' && <WellnessSanctuary />}
-        </section>
 
-        {/* 6. Products Discovery */}
-        <ProductsDiscovery />
+          {activeView === 'products' && (
+            <div className="pt-16">
+              <ProductsDiscovery />
+            </div>
+          )}
 
-        {/* 7. Partner Connect */}
-        <PartnerConnect />
+          {activeView === 'partner' && (
+            <div className="pt-16">
+              <PartnerConnect />
+            </div>
+          )}
 
-        {/* 8. Happy Break Zone */}
-        <HappyBreakZone />
-
-        {/* 9. AI Wellness Companion */}
-        <WellnessAssistant />
+          {activeView === 'break-zone' && (
+            <div className="pt-16">
+              <HappyBreakZone />
+              <WellnessAssistant />
+            </div>
+          )}
+        </Suspense>
       </main>
+
       <Footer />
     </div>
   );

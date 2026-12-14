@@ -3,17 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sparkles } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Explore', href: '#cycle' },
-  { label: 'Wellness', href: '#wellness' },
-  { label: 'Products', href: '#products' },
-  { label: 'About', href: '#footer' },
+  { id: 'home', label: 'Home' },
+  { id: 'wellness', label: 'Wellness' },
+  { id: 'products', label: 'Products' },
+  { id: 'partner', label: 'Partner' },
+  { id: 'break-zone', label: 'Break Zone' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ activeView = 'home', onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState('#home');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -62,18 +61,21 @@ export default function Navbar() {
           {/* Desktop Links */}
           <ul className="hidden md:flex items-center gap-1 lg:gap-2">
             {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  onClick={() => setActiveHref(link.href)}
-                  className={`relative px-3.5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
-                    activeHref === link.href
-                      ? 'bg-[#F8DCE8]/75 text-[#493748] font-semibold'
+              <li key={link.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate?.(link.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`relative px-3.5 py-2 text-sm font-medium rounded-full transition-all duration-300 cursor-pointer ${
+                    activeView === link.id
+                      ? 'bg-[#F8DCE8]/85 text-[#493748] font-semibold shadow-sm'
                       : 'text-[#493748]/85 hover:text-[#493748] hover:bg-[#F8DCE8]/55'
                   }`}
                 >
                   {link.label}
-                </a>
+                </button>
               </li>
             ))}
           </ul>
@@ -126,14 +128,22 @@ export default function Navbar() {
             >
               <div className="pt-4 pb-2 flex flex-col gap-1.5 border-t border-[#493748]/10 mt-3">
                 {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="px-4 py-2.5 rounded-2xl text-sm font-medium text-[#493748] hover:bg-[#F8DCE8]/50 transition-colors"
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={() => {
+                      onNavigate?.(link.id);
+                      setMobileOpen(false);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`px-4 py-2.5 rounded-2xl text-left text-sm font-medium transition-colors cursor-pointer ${
+                      activeView === link.id
+                        ? 'bg-[#F8DCE8]/75 text-[#493748] font-semibold'
+                        : 'text-[#493748] hover:bg-[#F8DCE8]/50'
+                    }`}
                   >
                     {link.label}
-                  </a>
+                  </button>
                 ))}
                 <div className="flex items-center gap-2 pt-2">
                   <a
