@@ -21,6 +21,7 @@ const PartnerConnect = lazy(() => import('./components/PartnerConnect'));
 const HappyBreakZone = lazy(() => import('./components/HappyBreakZone'));
 const WellnessAssistant = lazy(() => import('./components/WellnessAssistant'));
 const AuthPage = lazy(() => import('./components/AuthPage'));
+const SettingsDrawer = lazy(() => import('./components/SettingsDrawer'));
 
 const STUDIO_TOOLS = [
   { id: 'planner', label: 'Life Planner' },
@@ -48,6 +49,35 @@ export default function App() {
   const [selectedSymptoms, setSelectedSymptoms] = useState([]);
   const [flowLevel, setFlowLevel] = useState(null);
   const [activeTool, setActiveTool] = useState('planner');
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [remindersOn, setRemindersOn] = useState(true);
+  const [enabledFeatures, setEnabledFeatures] = useState({
+    wellness: true,
+    products: true,
+    partner: true,
+    'break-zone': true,
+  });
+
+  const handleRenameUser = (newName) => {
+    const updated = { ...user, name: newName };
+    setUser(updated);
+    try {
+      localStorage.setItem('hh_user', JSON.stringify(updated));
+    } catch {}
+  };
+
+  const handleToggleFeature = (id) => {
+    setEnabledFeatures((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      if (!next[id] && activeView === id) setActiveView('home');
+      return next;
+    });
+  };
+
+  const handleResetSettings = () => {
+    setEnabledFeatures({ wellness: true, products: true, partner: true, 'break-zone': true });
+    setRemindersOn(true);
+  };
 
   const handleAuthSuccess = (userData) => {
     setUser(userData);
@@ -80,7 +110,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFF9F5] text-[#493748] flex flex-col">
-      <Navbar activeView={activeView} onNavigate={setActiveView} onLogout={handleLogout} />
+      <Navbar
+        activeView={activeView}
+        onNavigate={setActiveView}
+        onLogout={handleLogout}
+        onOpenSettings={() => setSettingsOpen(true)}
+        enabledFeatures={enabledFeatures}
+      />
 
       <main className="flex-1">
         {activeView === 'home' && (
@@ -191,6 +227,19 @@ export default function App() {
       </main>
 
       <Footer />
+      <Suspense fallback={null}>
+        <SettingsDrawer
+          open={settingsOpen}
+          onClose={() => setSettingsOpen(false)}
+          userName={user?.name || ''}
+          onRenameUser={handleRenameUser}
+          enabledFeatures={enabledFeatures}
+          onToggleFeature={handleToggleFeature}
+          remindersOn={remindersOn}
+          onToggleReminders={() => setRemindersOn((r) => !r)}
+          onResetSettings={handleResetSettings}
+        />
+      </Suspense>
     </div>
   );
 }

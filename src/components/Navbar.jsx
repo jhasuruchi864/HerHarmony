@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X, Sparkles, Settings } from 'lucide-react';
 
 const NAV_LINKS = [
   { id: 'home', label: 'Home' },
@@ -10,7 +10,13 @@ const NAV_LINKS = [
   { id: 'break-zone', label: 'Break Zone' },
 ];
 
-export default function Navbar({ activeView = 'home', onNavigate, onLogout }) {
+export default function Navbar({
+  activeView = 'home',
+  onNavigate,
+  onLogout,
+  onOpenSettings,
+  enabledFeatures = { wellness: true, products: true, partner: true, 'break-zone': true },
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -60,7 +66,7 @@ export default function Navbar({ activeView = 'home', onNavigate, onLogout }) {
 
           {/* Desktop Links */}
           <ul className="hidden md:flex items-center gap-1 lg:gap-2">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.filter((l) => l.id === 'home' || enabledFeatures[l.id] !== false).map((link) => (
               <li key={link.id}>
                 <button
                   type="button"
@@ -80,8 +86,18 @@ export default function Navbar({ activeView = 'home', onNavigate, onLogout }) {
             ))}
           </ul>
 
-          {/* Auth / Logout Button */}
-          <div className="hidden md:flex items-center gap-2.5">
+          {/* Auth / Settings / Logout */}
+          <div className="hidden md:flex items-center gap-2">
+            {onOpenSettings && (
+              <button
+                type="button"
+                onClick={onOpenSettings}
+                aria-label="Open settings"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/80 hover:bg-[#DCD5F3]/60 text-[#493748] transition-colors cursor-pointer"
+              >
+                <Settings className="h-4 w-4" />
+              </button>
+            )}
             {onLogout ? (
               <button
                 type="button"
